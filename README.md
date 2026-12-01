@@ -87,10 +87,14 @@ These numbers are from a single run on a shared cloud host and vary between runs
 | 2.5 s / 1.5 s (1 run) | 4.5 m | 9 | 19.7 km/h |
 | 3 s / 2 s (2 runs) | 6.1 m and 6.1 m | 6 and 6 | 24.5 and 24.3 km/h |
 | 3 s / 2 s, sensor driven by the QNX timer (1 run) | 6.1 m | 4 | 23.4 km/h |
+| 3 s / 2 s, timer, monitor fixed at priority 50 (1 run) | 6.1 m | 10 | 24.2 km/h |
 
 The sensor writes a snapshot every 0.5 seconds, so the true smallest gap can be a little lower than shown. The scenario is simulated, so these numbers say nothing about real traffic.
 
 ## Limitations
+
+- Before the commit "Monitor channel keeps its own priority", `pidin` showed the monitor at priority 10: QNX priority inheritance lets a server run at the sender's priority while it serves a request. The channel now uses `_NTO_CHF_FIXED_PRIORITY` and `pidin` shows the monitor at 50f. All runs above except the last row were made before this change.
+- The number of level changes per cycle varied from 4 to 10 between runs.
 
 - Sensor values come from a simple simulated car-following model, not from real sensors.
 - Dashboard and gateway run on the Linux host, not on QNX.

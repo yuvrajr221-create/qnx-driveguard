@@ -7,7 +7,7 @@
 typedef struct { uint32_t seq; float speed_kmh; float gap_m; float closing_ms; } req_t;
 typedef struct { uint32_t seq; int level; float ttc; } rep_t;
 int main(void) {
-    int chid = ChannelCreate(_NTO_CHF_FIXED_PRIORITY);
+    int chid = ChannelCreate(0);
     struct sched_param sp = { .sched_priority = 50 };
     int rc = pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);
     printf("monitor pid=%d chid=%d prio_rc=%d\n", getpid(), chid, rc);
